@@ -115,5 +115,5 @@ class RabbitMQConsumer:
                 restaurant_id=str(data["restaurant_id"]),
                 timestamp=datetime.fromisoformat(data["timestamp"]),
             )
-        except (json.JSONDecodeError, KeyError, ValueError, TypeError) as exc:
+        except (KeyError, ValueError, TypeError) as exc:
             raise ValueError(f"Invalid transaction payload: {exc}") from exc
