@@ -46,17 +46,23 @@ class TestCreateConnection:
 
 
 # ---------------------------------------------------------------------------
-# producer_app helpers
+# rabbitmq_config (shared between producer and consumer)
 # ---------------------------------------------------------------------------
 
-class TestProducerAppHelpers:
-    def test_build_connection_params_returns_params(self):
+class TestRabbitMQConfig:
+    def test_build_connection_params_returns_pika_params(self):
         import pika
-        from src.infrastructure.producer_app import RABBITMQ_HOST, RABBITMQ_PORT, build_connection_params
+        from src.infrastructure.rabbitmq_config import (
+            RABBITMQ_HOST, RABBITMQ_PORT, build_connection_params,
+        )
         params = build_connection_params()
         assert isinstance(params, pika.ConnectionParameters)
         assert params.host == RABBITMQ_HOST
         assert params.port == RABBITMQ_PORT
+
+    def test_queue_name_has_value(self):
+        from src.infrastructure.rabbitmq_config import QUEUE_NAME
+        assert QUEUE_NAME
 
     def test_build_sample_transaction_returns_transaction(self):
         from src.infrastructure.producer_app import build_sample_transaction
@@ -116,19 +122,6 @@ class TestProducerAppMain:
         with pytest.raises(SystemExit) as exc_info:
             main()
         assert exc_info.value.code == 1
-
-
-# ---------------------------------------------------------------------------
-# consumer_app helpers
-# ---------------------------------------------------------------------------
-
-class TestConsumerAppHelpers:
-    def test_build_connection_params_returns_params(self):
-        import pika
-        from src.infrastructure.consumer_app import RABBITMQ_HOST, build_connection_params
-        params = build_connection_params()
-        assert isinstance(params, pika.ConnectionParameters)
-        assert params.host == RABBITMQ_HOST
 
 
 # ---------------------------------------------------------------------------
