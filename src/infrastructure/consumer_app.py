@@ -1,15 +1,19 @@
 from __future__ import annotations
 
 import logging
+import os
 import sys
 from typing import Callable
 
 import pika
+from dotenv import load_dotenv
 
 from src.adapters.messaging import RabbitMQConsumer
 from src.adapters.repository import PostgreSQLRewardRepository
 from src.infrastructure.db_config import create_connection
 from src.use_cases.process_reward import ProcessRewardUseCase
+
+load_dotenv()
 
 logging.basicConfig(
     level=logging.INFO,
@@ -17,12 +21,12 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-RABBITMQ_HOST = "213.199.42.57"
-RABBITMQ_PORT = 5672
-RABBITMQ_VHOST = "/"
-RABBITMQ_USER = "students"
-RABBITMQ_PASSWORD = "Ut3c2026"
-QUEUE_NAME = "laboratorio_1"
+RABBITMQ_HOST = os.getenv("RABBITMQ_HOST", "localhost")
+RABBITMQ_PORT = int(os.getenv("RABBITMQ_PORT", "5672"))
+RABBITMQ_VHOST = os.getenv("RABBITMQ_VHOST", "/")
+RABBITMQ_USER = os.getenv("RABBITMQ_USER", "guest")
+RABBITMQ_PASSWORD = os.getenv("RABBITMQ_PASSWORD")
+QUEUE_NAME = os.getenv("RABBITMQ_QUEUE", "laboratorio_1")
 
 
 def build_connection_params() -> pika.ConnectionParameters:

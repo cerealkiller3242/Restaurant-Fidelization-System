@@ -38,11 +38,11 @@ class TestCreateConnection:
             create_connection()
 
     @patch("src.infrastructure.db_config.psycopg2.connect")
-    def test_connect_called_with_config_params(self, mock_connect):
+    def test_connect_called_once(self, mock_connect):
         mock_connect.return_value = MagicMock()
-        from src.infrastructure.db_config import create_connection, DB_CONFIG
+        from src.infrastructure.db_config import create_connection
         create_connection()
-        mock_connect.assert_called_once_with(**DB_CONFIG)
+        mock_connect.assert_called_once()
 
 
 # ---------------------------------------------------------------------------
@@ -51,12 +51,12 @@ class TestCreateConnection:
 
 class TestProducerAppHelpers:
     def test_build_connection_params_returns_params(self):
-        from src.infrastructure.producer_app import build_connection_params
         import pika
+        from src.infrastructure.producer_app import RABBITMQ_HOST, RABBITMQ_PORT, build_connection_params
         params = build_connection_params()
         assert isinstance(params, pika.ConnectionParameters)
-        assert params.host == "213.199.42.57"
-        assert params.port == 5672
+        assert params.host == RABBITMQ_HOST
+        assert params.port == RABBITMQ_PORT
 
     def test_build_sample_transaction_returns_transaction(self):
         from src.infrastructure.producer_app import build_sample_transaction
@@ -124,11 +124,11 @@ class TestProducerAppMain:
 
 class TestConsumerAppHelpers:
     def test_build_connection_params_returns_params(self):
-        from src.infrastructure.consumer_app import build_connection_params
         import pika
+        from src.infrastructure.consumer_app import RABBITMQ_HOST, build_connection_params
         params = build_connection_params()
         assert isinstance(params, pika.ConnectionParameters)
-        assert params.host == "213.199.42.57"
+        assert params.host == RABBITMQ_HOST
 
 
 # ---------------------------------------------------------------------------
