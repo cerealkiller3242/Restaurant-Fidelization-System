@@ -1,0 +1,6 @@
+{
+    "sonarlint.connectedMode.project": {
+        "connectionId": "https-sonarqube-ingsoftware-lat",
+        "projectKey": "Enzo_Santillan_t1"
+    }
+}
